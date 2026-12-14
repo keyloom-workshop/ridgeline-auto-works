@@ -367,6 +367,8 @@
       form.hidden = true;
       var heading = document.getElementById("bookHeading");
       if (heading) heading.textContent = "Request received";
+      var lede = document.querySelector(".page-head p:last-of-type");
+      if (lede) lede.textContent = "What we have is below. Keep the reference number if you call the shop about it.";
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
