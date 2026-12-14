@@ -62,7 +62,7 @@
 
       <div id="slip" class="slip" hidden></div>
 
-      <form id="bookForm" class="form-grid" novalidate>
+      <form id="bookForm" class="form-grid">
 
         <div>
           <fieldset>
@@ -104,9 +104,10 @@
               </div>
             </div>
             <div class="field">
-              <label for="bkConcern">In your words</label>
-              <textarea id="bkConcern" name="concernText" placeholder="Grinds when I brake, only at low speed, started about two weeks ago."></textarea>
-              <p class="hint">When it happens and how often tells us more than the noise does.</p>
+              <label for="bkConcern">In your words <span style="color:var(--clay)">(required)</span></label>
+              <textarea id="bkConcern" name="concernText" required aria-required="true" aria-describedby="bkConcernHint bkConcernError" placeholder="Grinds when I brake, only at low speed, started about two weeks ago."></textarea>
+              <p class="hint" id="bkConcernHint">When it happens and how often tells us more than the noise does. This is the one thing we cannot work without.</p>
+              <p class="hint" id="bkConcernError" role="alert" style="color:#b8451f;font-weight:600" hidden>Tell us what the car is doing before you send this.</p>
             </div>
           </fieldset>
 
