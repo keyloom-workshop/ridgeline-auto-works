@@ -205,7 +205,7 @@
     html += "<p>" + s.urgencyText + "</p></div>";
     html += '<div class="finder-cta">';
     html += urgent
-      ? '<a class="btn btn-primary" href="tel:' + SHOP.tel + '">Call ' + SHOP.phone + "</a>"
+      ? '<a class="btn btn-primary" href="tel:' + SHOP.tel + '">Call <span class="tel-inline">' + SHOP.phone + "</span></a>"
       : '<a class="btn btn-primary arrow" href="book.html">Request a drop-off</a>';
     html += '<a class="btn btn-ghost" href="tel:' + SHOP.tel + '">Ask a question</a>';
     html += "</div>";
@@ -298,6 +298,15 @@
       return el && el.value ? el.value.trim() : "";
     }
 
+    function fmtPhone(raw) {
+      var d = String(raw || "").replace(/\D/g, "");
+      if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+      if (d.length === 10) {
+        return "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+      }
+      return String(raw || "").trim();
+    }
+
     function updateSummary() {
       var picked = form.querySelector('input[name="bkSlot"]:checked');
       var date = days[Number(daySelect.value) || 0];
@@ -360,12 +369,15 @@
         ["Day", date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })],
         ["Window", picked.value],
         ["Name", val("bkName") || "Not given"],
-        ["Phone", val("bkPhone") || "Not given"]
+        ["Phone", fmtPhone(val("bkPhone")) || "Not given"]
       ];
       var html = '<p class="ref">Request ' + ref + "</p>";
       html += "<h2>We have it</h2>";
-      html += "<p>Someone will call you at " + (val("bkPhone") || "the number you left") +
-        " to confirm the window. If you need the car looked at sooner, call the shop on " + SHOP.phone + ".</p>";
+      var custPhone = fmtPhone(val("bkPhone"));
+      html += "<p>Someone will call you at " +
+        (custPhone ? '<span class="tel-inline">' + custPhone + "</span>" : "the number you left") +
+        ' to confirm the window. If you need the car looked at sooner, call the shop on <a class="tel-inline" href="tel:' +
+        SHOP.tel + '">' + SHOP.phone + "</a>.</p>";
       html += "<dl>";
       rows.forEach(function (r) {
         html += "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>";
