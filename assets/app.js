@@ -333,6 +333,18 @@
         alert("Pick a two-hour window first.");
         return;
       }
+      var concernEl = document.getElementById("bkConcern");
+      var concernErr = document.getElementById("bkConcernError");
+      if (!concernEl || !concernEl.value.trim()) {
+        if (concernErr) concernErr.hidden = false;
+        if (concernEl) {
+          concernEl.setAttribute("aria-invalid", "true");
+          concernEl.focus();
+          concernEl.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        return;
+      }
+      if (concernErr) concernErr.hidden = true;
       var date = days[Number(daySelect.value) || 0];
       var ref =
         "RID-" +
@@ -352,7 +364,7 @@
       ];
       var html = '<p class="ref">Request ' + ref + "</p>";
       html += "<h2>We have it</h2>";
-      html += "<p>Someone will call " + (val("bkPhone") ? val("bkPhone") : "you") +
+      html += "<p>Someone will call you at " + (val("bkPhone") || "the number you left") +
         " to confirm the window. If you need the car looked at sooner, call the shop on " + SHOP.phone + ".</p>";
       html += "<dl>";
       rows.forEach(function (r) {
