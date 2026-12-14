@@ -314,6 +314,8 @@ fieldset legend{font-family:var(--display);font-size:24px;text-transform:upperca
 .summary .empty{color:var(--muted);font-style:normal}
 .summary .note{font-size:13.5px;color:var(--steel);margin:16px 0 0;line-height:1.5}
 .summary .btn{margin-top:18px}
+.tel-inline{white-space:nowrap;padding-left:.2em}
+.slip a.tel-inline{color:var(--clay-dark);text-decoration:underline;text-underline-offset:2px;font-weight:600}
 .slip{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px 38px;box-shadow:var(--shadow)}
 .slip .ref{font-family:var(--display);font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);font-weight:700}
 .slip h2{font-size:34px;margin:8px 0 14px}
